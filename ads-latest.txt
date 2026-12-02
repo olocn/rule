@@ -1,4 +1,4 @@
-# Auto merged Surge rules (2026-12-01)
+# Auto merged Surge rules (2026-12-02)
 DOMAIN,1500020991.vodplayer.wxamedia.com
 DOMAIN,1500022744.vodplayer.wxamedia.com
 DOMAIN,1500026601.vodplayer.wxamedia.com
@@ -588,7 +588,6 @@ DOMAIN,p2plive-ali.douyucdn.cn
 DOMAIN,p2pupdate.gamedl.qq.com
 DOMAIN,p2pupgrade.gamedl.qq.com
 DOMAIN,p3-lm.adkwai.com
-DOMAIN,p3-tt.byteimg.com
 DOMAIN,p66-ad.adkwai.com
 DOMAIN,pagead2.googleadservices.com
 DOMAIN,pagead2.googlesyndication.com
