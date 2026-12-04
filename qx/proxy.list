@@ -604,3 +604,7 @@ HOST-SUFFIX,sov2ex.com,proxy
 HOST-SUFFIX,v2ex.com,proxy
 HOST-SUFFIX,api.m-team.io,proxy
 HOST-SUFFIX,m-team.cc,proxy
+
+HOST-SUFFIX,meta.ai,proxy
+HOST-SUFFIX,metaaivm.com,proxy
+IP6-CIDR,meta.com:/128,proxy
