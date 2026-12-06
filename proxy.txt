@@ -607,4 +607,4 @@ m-team.cc
 
 meta.ai
 metaaivm.com
-meta.com:
+meta.com
