@@ -607,4 +607,4 @@ DOMAIN-SUFFIX,m-team.cc
 
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,metaaivm.com
-IP-CIDR6,meta.com:/128,no-resolve
+DOMAIN-SUFFIX,meta.com
