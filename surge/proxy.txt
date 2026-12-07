@@ -64,6 +64,12 @@ DOMAIN-SUFFIX,trakt.tv
 DOMAIN-SUFFIX,spotifycdn.com
 DOMAIN-SUFFIX,spotify.com
 
+DOMAIN-SUFFIX,amazon.com
+DOMAIN-SUFFIX,windy.com
+DOMAIN-SUFFIX,greasyfork.org
+DOMAIN-SUFFIX,newreleases.io
+DOMAIN-SUFFIX,adtidy.org
+
 # tg
 IP-CIDR,91.108.56.0/22,no-resolve
 IP-CIDR,91.108.4.0/22,no-resolve
@@ -586,7 +592,6 @@ DOMAIN-SUFFIX,cloudfront.net
 
 DOMAIN-SUFFIX,lab.skk.moe
 DOMAIN-SUFFIX,ocsp.int-x3.letsencrypt.org
-DOMAIN-SUFFIX,payments-jp.amazon.com
 DOMAIN-SUFFIX,amp-api.podcasts.apple.com
 DOMAIN-SUFFIX,search.yahoo.co.jp
 DOMAIN-SUFFIX,wego.here.com

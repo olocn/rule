@@ -64,6 +64,12 @@ HOST-SUFFIX,trakt.tv,proxy
 HOST-SUFFIX,spotifycdn.com,proxy
 HOST-SUFFIX,spotify.com,proxy
 
+HOST-SUFFIX,amazon.com,proxy
+HOST-SUFFIX,windy.com,proxy
+HOST-SUFFIX,greasyfork.org,proxy
+HOST-SUFFIX,newreleases.io,proxy
+HOST-SUFFIX,adtidy.org,proxy
+
 # tg
 IP-CIDR,91.108.56.0/22,proxy
 IP-CIDR,91.108.4.0/22,proxy
@@ -586,7 +592,6 @@ HOST-SUFFIX,cloudfront.net,proxy
 
 HOST-SUFFIX,lab.skk.moe,proxy
 HOST-SUFFIX,ocsp.int-x3.letsencrypt.org,proxy
-HOST-SUFFIX,payments-jp.amazon.com,proxy
 HOST-SUFFIX,amp-api.podcasts.apple.com,proxy
 HOST-SUFFIX,search.yahoo.co.jp,proxy
 HOST-SUFFIX,wego.here.com,proxy

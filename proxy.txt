@@ -592,7 +592,6 @@ cloudfront.net
 
 lab.skk.moe
 ocsp.int-x3.letsencrypt.org
-payments-jp.amazon.com
 amp-api.podcasts.apple.com
 search.yahoo.co.jp
 wego.here.com
