@@ -175,8 +175,8 @@ api.wxcjgg.cn
 
 
 #  微信
-#dns.weixin.qq.com
-#dns.weixin.qq.com.cn
+dns.weixin.qq.com
+dns.weixin.qq.com.cn
 aedns.weixin.qq.com
 
 #httpdns
