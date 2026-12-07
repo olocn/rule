@@ -962,6 +962,8 @@ domain:dg.k.jd.com
 domain:dlied1.cdntips.net
 domain:dns.jd.com
 domain:dns.weibo.cn
+domain:dns.weixin.qq.com
+domain:dns.weixin.qq.com.cn
 domain:dnspod.meituan.httpdns.qcloud.com
 domain:dnspod.meituan.httpdns.start.qcloud.com
 domain:doh.iqiyi.com
