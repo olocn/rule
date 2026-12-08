@@ -1,3 +1,4 @@
+
 name: ads-rules
 
 on:
@@ -21,11 +22,13 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       PYTHONUNBUFFERED: "1"
 
     steps:
+
       # ==========================================================
       # 1. Checkout
       # ==========================================================
@@ -57,6 +60,7 @@ jobs:
 
           test -s .tmp/source-1.txt
           test -s .tmp/source-2.txt
+
           echo "Source 1 lines: $(wc -l < .tmp/source-1.txt)"
           echo "Source 2 lines: $(wc -l < .tmp/source-2.txt)"
 
@@ -67,147 +71,330 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python3 <<'PY'
           from pathlib import Path
-          from datetime import date
+          from collections import defaultdict
           import re
 
           SOURCE_1 = Path(".tmp/source-1.txt")
           SOURCE_2 = Path(".tmp/source-2.txt")
+
           OUTPUT_SURGE = Path("ads-latest.txt")
           OUTPUT_MOSDNS = Path("ads-mosdns.txt")
           OUTPUT_QX = Path("ads-qx.snippet")
 
-          VALID_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-SET"}
-          TYPE_ORDER = {"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-SET": 3}
+          VALID_TYPES = {
+              "DOMAIN",
+              "DOMAIN-SUFFIX",
+              "DOMAIN-KEYWORD",
+              "DOMAIN-SET",
+          }
+
+          TYPE_ORDER = {
+              "DOMAIN": 0,
+              "DOMAIN-SUFFIX": 1,
+              "DOMAIN-SET": 2,
+              "DOMAIN-KEYWORD": 3,
+          }
 
           HIDDEN_CHARS = dict.fromkeys([
-              "\ufeff", "\u200b", "\u200c", "\u200d", "\u2060", "\u00ad",
-              "\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u202d",
+              "\ufeff", "\u200b", "\u200c", "\u200d",
+              "\u2060", "\u00ad", "\u200e", "\u200f",
+              "\u202a", "\u202b", "\u202c", "\u202d",
               "\u202e", "\u2066", "\u2067", "\u2068", "\u2069",
           ], None)
 
           DOMAIN_RE = re.compile(
-              r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
-              re.IGNORECASE,
+              r"^(?=.{1,253}$)"
+              r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*"
+              r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              re.I,
           )
-          IPV4_RE = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}$")
 
-          def clean_text(text: str) -> str:
+          IPV4_RE = re.compile(
+              r"^(?:\d{1,3}\.){3}\d{1,3}$"
+          )
+
+          # --------------------------------------------------------
+          # Text normalization
+          # --------------------------------------------------------
+
+          def clean_text(text):
               text = text.translate(HIDDEN_CHARS)
-              text = re.sub(r"\s*#.*$", "", text)
               return text.strip()
 
-          def normalize_value(value: str) -> str:
-              return clean_text(value).strip().lower().strip(".")
+          def normalize_value(value):
+              return clean_text(value).lower().strip(".")
 
-          def is_ip_or_cidr(value: str) -> bool:
-              return "/" in value or ":" in value or bool(IPV4_RE.fullmatch(value))
-
-          def is_domain(value: str) -> bool:
-              if not value or is_ip_or_cidr(value) or any(ch.isspace() for ch in value):
+          def is_domain(value):
+              if not value or len(value) > 253:
                   return False
+
+              if any(ch.isspace() for ch in value):
+                  return False
+
+              if "/" in value or ":" in value:
+                  return False
+
+              if IPV4_RE.fullmatch(value):
+                  return False
+
               return bool(DOMAIN_RE.fullmatch(value))
 
-          def parse_source_1(line: str):
-              line = clean_text(line)
-              if not line or "," in line:
-                  return None
-              value = normalize_value(line)
-              return ("DOMAIN-SUFFIX", value) if is_domain(value) else None
+          # --------------------------------------------------------
+          # Source parsers
+          # --------------------------------------------------------
 
-          def parse_source_2(line: str):
+          def parse_source_1(line):
               line = clean_text(line)
+
+              if not line or line.startswith("#") or "," in line:
+                  return None
+
+              value = normalize_value(line)
+
+              if is_domain(value):
+                  return "DOMAIN-SUFFIX", value
+
+              return None
+
+          def parse_source_2(line):
+              line = clean_text(line)
+
               if not line or line.startswith("#"):
                   return None
+
               parts = line.split(",", 1)
+
               if len(parts) != 2:
                   return None
+
               rule_type = parts[0].strip().upper()
               value = normalize_value(parts[1])
+
               if rule_type not in VALID_TYPES or not value:
                   return None
+
               if "," in value or any(ch.isspace() for ch in value):
                   return None
+
+              if rule_type in (
+                  "DOMAIN",
+                  "DOMAIN-SUFFIX",
+                  "DOMAIN-SET",
+              ):
+                  if not is_domain(value):
+                      return None
+
               return rule_type, value
 
-          def has_parent_suffix(domain: str, suffix_set: set[str]) -> bool:
+          # --------------------------------------------------------
+          # Domain relationship
+          # --------------------------------------------------------
+
+          def has_parent_suffix(domain, suffix_set):
               parts = domain.split(".")
+
               for i in range(1, len(parts)):
-                  if ".".join(parts[i:]) in suffix_set:
+                  parent = ".".join(parts[i:])
+
+                  if parent in suffix_set:
                       return True
+
               return False
 
-          # 1. Read & Merge
+          # --------------------------------------------------------
+          # 1. Read and merge
+          # --------------------------------------------------------
+
           unique_rules = []
           seen = set()
 
-          with SOURCE_1.open("r", encoding="utf-8", errors="replace") as f:
-              for raw in f:
-                  rule = parse_source_1(raw)
-                  if rule and rule not in seen:
-                      seen.add(rule)
-                      unique_rules.append(rule)
+          for source, parser in (
+              (SOURCE_1, parse_source_1),
+              (SOURCE_2, parse_source_2),
+          ):
+              with source.open(
+                  "r",
+                  encoding="utf-8",
+                  errors="replace",
+              ) as f:
+                  for raw in f:
+                      rule = parser(raw)
 
-          with SOURCE_2.open("r", encoding="utf-8", errors="replace") as f:
-              for raw in f:
-                  rule = parse_source_2(raw)
-                  if rule and rule not in seen:
-                      seen.add(rule)
-                      unique_rules.append(rule)
+                      if rule and rule not in seen:
+                          seen.add(rule)
+                          unique_rules.append(rule)
 
-          # 2. Prune redundant suffixes & domains
-          all_suffixes = {val for r_type, val in unique_rules if r_type == "DOMAIN-SUFFIX" and is_domain(val)}
+          print(f"Merged unique rules: {len(unique_rules)}")
+
+          # --------------------------------------------------------
+          # 2. Remove redundant suffix rules
+          # --------------------------------------------------------
+
+          all_suffixes = {
+              value
+              for rule_type, value in unique_rules
+              if rule_type == "DOMAIN-SUFFIX"
+          }
+
           surviving_suffixes = set()
-          for suffix in sorted(all_suffixes, key=lambda x: (x.count("."), x)):
-              if not has_parent_suffix(suffix, surviving_suffixes):
+
+          for suffix in sorted(
+              all_suffixes,
+              key=lambda x: (x.count("."), x),
+          ):
+              if not has_parent_suffix(
+                  suffix,
+                  surviving_suffixes,
+              ):
                   surviving_suffixes.add(suffix)
 
           final_rules = []
           removed_domain = 0
+
           for rule_type, value in unique_rules:
+
               if rule_type == "DOMAIN-SUFFIX":
+
                   if value in surviving_suffixes:
                       final_rules.append((rule_type, value))
+
               elif rule_type in ("DOMAIN", "DOMAIN-SET"):
-                  if is_domain(value) and (value in surviving_suffixes or has_parent_suffix(value, surviving_suffixes)):
+
+                  if (
+                      value in surviving_suffixes
+                      or has_parent_suffix(
+                          value,
+                          surviving_suffixes,
+                      )
+                  ):
                       removed_domain += 1
                       continue
-                  final_rules.append((rule_type, value))
-              elif rule_type == "DOMAIN-KEYWORD":
+
                   final_rules.append((rule_type, value))
 
-          final_rules.sort(key=lambda r: (TYPE_ORDER[r[0]], r[1]))
+              else:
+                  final_rules.append((rule_type, value))
 
-          # 3. Format outputs
-          surge_lines = [f"# Auto merged Surge rules ({date.today().isoformat()})"]
+          # --------------------------------------------------------
+          # 3. Tree sorting
+          # --------------------------------------------------------
+
+          def domain_tree_key(rule):
+              rule_type, value = rule
+
+              if rule_type == "DOMAIN-KEYWORD":
+                  return (
+                      1,
+                      value,
+                      TYPE_ORDER[rule_type],
+                  )
+
+              labels = tuple(reversed(value.split(".")))
+
+              return (
+                  0,
+                  labels,
+                  TYPE_ORDER[rule_type],
+                  value,
+              )
+
+          final_rules.sort(key=domain_tree_key)
+
+          # --------------------------------------------------------
+          # 4. Format output
+          # --------------------------------------------------------
+
+          surge_lines = [
+              "# Auto merged Surge rules"
+          ]
+
           mosdns_lines = []
           qx_lines = []
 
           for rule_type, value in final_rules:
-              surge_lines.append(f"{rule_type},{value}")
-              if rule_type in ("DOMAIN", "DOMAIN-SET"):
-                  mosdns_lines.append(f"full:{value}")
-                  qx_lines.append(f"host,{value},reject")
-              elif rule_type == "DOMAIN-SUFFIX":
-                  mosdns_lines.append(f"domain:{value}")
-                  qx_lines.append(f"host-suffix,{value},reject")
-              elif rule_type == "DOMAIN-KEYWORD":
-                  mosdns_lines.append(f"keyword:{value}")
-                  qx_lines.append(f"host-keyword,{value},reject")
 
-          # 4. Atomic write
-          def atomic_write(path: Path, lines):
-              path.parent.mkdir(parents=True, exist_ok=True)
-              tmp = path.with_suffix(path.suffix + ".tmp")
-              tmp.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+              surge_lines.append(
+                  f"{rule_type},{value}"
+              )
+
+              if rule_type in ("DOMAIN", "DOMAIN-SET"):
+
+                  mosdns_lines.append(
+                      f"full:{value}"
+                  )
+
+                  qx_lines.append(
+                      f"host,{value},reject"
+                  )
+
+              elif rule_type == "DOMAIN-SUFFIX":
+
+                  mosdns_lines.append(
+                      f"domain:{value}"
+                  )
+
+                  qx_lines.append(
+                      f"host-suffix,{value},reject"
+                  )
+
+              elif rule_type == "DOMAIN-KEYWORD":
+
+                  mosdns_lines.append(
+                      f"keyword:{value}"
+                  )
+
+                  qx_lines.append(
+                      f"host-keyword,{value},reject"
+                  )
+
+          # --------------------------------------------------------
+          # 5. Atomic write
+          # --------------------------------------------------------
+
+          def atomic_write(path, lines):
+              path.parent.mkdir(
+                  parents=True,
+                  exist_ok=True,
+              )
+
+              content = "\n".join(lines) + "\n"
+
+              if path.exists():
+                  old_content = path.read_text(
+                      encoding="utf-8"
+                  )
+
+                  if old_content == content:
+                      print(f"Unchanged: {path}")
+                      return False
+
+              tmp = path.with_suffix(
+                  path.suffix + ".tmp"
+              )
+
+              tmp.write_text(
+                  content,
+                  encoding="utf-8",
+                  newline="\n",
+              )
+
               tmp.replace(path)
+
+              print(f"Updated: {path}")
+              return True
 
           atomic_write(OUTPUT_SURGE, surge_lines)
           atomic_write(OUTPUT_MOSDNS, mosdns_lines)
           atomic_write(OUTPUT_QX, qx_lines)
 
-          print(f"Processed {len(final_rules)} final rules (pruned {removed_domain} redundant domains).")
+          print("--------------------------------")
+          print(f"Final rules: {len(final_rules)}")
+          print(f"Domain suffixes: {len(surviving_suffixes)}")
+          print(f"Pruned redundant domains: {removed_domain}")
+          print("Processing completed.")
           PY
 
       # ==========================================================
@@ -217,45 +404,100 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           python3 <<'PY'
           from pathlib import Path
           import re
 
           CHECKS = [
-              ("Surge", Path("ads-latest.txt"), re.compile(r"^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN-SET),[^,\s]+$"), True),
-              ("MosDNS", Path("ads-mosdns.txt"), re.compile(r"^(domain|full|keyword):\S+$"), False),
-              ("Quantumult X", Path("ads-qx.snippet"), re.compile(r"^host(-suffix|-keyword)?,[^,\s]+,reject$"), False),
+              (
+                  "Surge",
+                  Path("ads-latest.txt"),
+                  re.compile(
+                      r"^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN-SET),[^,\s]+$"
+                  ),
+                  True,
+              ),
+              (
+                  "MosDNS",
+                  Path("ads-mosdns.txt"),
+                  re.compile(
+                      r"^(domain|full|keyword):\S+$"
+                  ),
+                  False,
+              ),
+              (
+                  "Quantumult X",
+                  Path("ads-qx.snippet"),
+                  re.compile(
+                      r"^host(-suffix|-keyword)?,[^,\s]+,reject$"
+                  ),
+                  False,
+              ),
           ]
 
           for name, path, pattern, allow_comments in CHECKS:
+
               if not path.exists():
-                  raise SystemExit(f"{path} not found")
+                  raise SystemExit(
+                      f"{path} not found"
+                  )
+
               seen = set()
               count = 0
-              for line_no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+
+              for line_no, raw in enumerate(
+                  path.read_text(
+                      encoding="utf-8"
+                  ).splitlines(),
+                  1,
+              ):
                   line = raw.strip()
-                  if not line or (allow_comments and line.startswith("#")):
+
+                  if not line:
                       continue
-                  if not pattern.fullmatch(line) or line in seen:
-                      raise SystemExit(f"Invalid/Duplicate {name} rule at line {line_no}: {line}")
+
+                  if allow_comments and line.startswith("#"):
+                      continue
+
+                  if not pattern.fullmatch(line):
+                      raise SystemExit(
+                          f"Invalid {name} rule at line "
+                          f"{line_no}: {line}"
+                      )
+
+                  if line in seen:
+                      raise SystemExit(
+                          f"Duplicate {name} rule at line "
+                          f"{line_no}: {line}"
+                      )
+
                   seen.add(line)
                   count += 1
-              print(f"{name} validation OK: {count} rules")
+
+              print(
+                  f"{name} validation OK: {count} rules"
+              )
           PY
 
       # ==========================================================
-      # 5. Cleanup & Commit
+      # 5. Cleanup and commit
       # ==========================================================
       - name: Cleanup and commit
         shell: bash
         run: |
           set -euo pipefail
+
           rm -rf .tmp
 
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add ads-latest.txt ads-mosdns.txt ads-qx.snippet
+          git add \
+            ads-latest.txt \
+            ads-mosdns.txt \
+            ads-qx.snippet
 
           if git diff --cached --quiet; then
             echo "No changes detected."
@@ -263,5 +505,7 @@ jobs:
           fi
 
           git diff --cached --stat
+
           git commit -m "chore: update ad rules"
+
           git push
