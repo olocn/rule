@@ -5,7 +5,6 @@ windy-78.site
 cnzz.com
 umsns.com
 ut.amap.com
-amdc-thirdparty.alipay.com
 adashx.ut.dingtalk.com
 adashx.ut.cainiao.com
 kcart.alipay.com
@@ -13,7 +12,6 @@ dypnsapi-dualstack.aliyuncs.com
 qchannel01.cn
 qchannel03.cn
 awaken.amap.com
-amdc.m.taobao.com
 ossproxy.alibaba-inc.com
 log.weixin.qq.com
 tdid.m.qq.com
