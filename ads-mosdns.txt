@@ -911,7 +911,6 @@ domain:amplitude.com
 domain:analytics-api-01.smzdm.com
 domain:analytics-api.smzdm.com
 domain:api.miwifi.com
-domain:api.share.mob.com
 domain:api.wxcjgg.cn
 domain:apihw.yazhijian.com
 domain:apmplus.volces.com
@@ -927,12 +926,10 @@ domain:appsflyersdk.com
 domain:atrace.chelaile.net.cn
 domain:auth.wosms.cn
 domain:awaken.amap.com
-domain:bangdao-tech.com
 domain:banguomq.com
 domain:biligame.com
 domain:blackhole.m.jd.com
 domain:bossjs.rosfky.cn
-domain:branch.io
 domain:braze.eu
 domain:bridgeoos.com
 domain:browser-intake-datadoghq.com
@@ -953,7 +950,6 @@ domain:config.cmpassport.com
 domain:data.bilibili.com
 domain:dataflow.biliapi.com
 domain:deepermobile.com
-domain:deepinstall.com
 domain:detailroi.com
 domain:dftoutiao.com
 domain:dg.k.jd.com
@@ -979,7 +975,6 @@ domain:haosou.com
 domain:heima911.com
 domain:hiaiabc.com
 domain:hicloud.com
-domain:hkyzmssdk.kunlunjyk.com
 domain:hmrz.wo.cn
 domain:httpdns.browser.miui.com
 domain:huawei.com
@@ -1024,8 +1019,6 @@ domain:onekey1.cmpassport.com
 domain:onekey2.cmpassport.com
 domain:onethingpcs.com
 domain:opencloud.wostore.cn
-domain:openinstall.com
-domain:openinstall.io
 domain:ossproxy.alibaba-inc.com
 domain:p.tencentmusic.com
 domain:p2p.bilibili.com
@@ -1105,7 +1098,6 @@ domain:ws-p2p.com
 domain:www.cmpassport.com
 domain:www.google-analytics.com
 domain:www.skyjos.com
-domain:www.soboten.com
 domain:xcamera-filter.oss-cn-beijing.aliyuncs.com
 domain:xcultur.com
 domain:xdmi4s.com

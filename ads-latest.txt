@@ -912,7 +912,6 @@ DOMAIN-SUFFIX,amplitude.com
 DOMAIN-SUFFIX,analytics-api-01.smzdm.com
 DOMAIN-SUFFIX,analytics-api.smzdm.com
 DOMAIN-SUFFIX,api.miwifi.com
-DOMAIN-SUFFIX,api.share.mob.com
 DOMAIN-SUFFIX,api.wxcjgg.cn
 DOMAIN-SUFFIX,apihw.yazhijian.com
 DOMAIN-SUFFIX,apmplus.volces.com
@@ -928,12 +927,10 @@ DOMAIN-SUFFIX,appsflyersdk.com
 DOMAIN-SUFFIX,atrace.chelaile.net.cn
 DOMAIN-SUFFIX,auth.wosms.cn
 DOMAIN-SUFFIX,awaken.amap.com
-DOMAIN-SUFFIX,bangdao-tech.com
 DOMAIN-SUFFIX,banguomq.com
 DOMAIN-SUFFIX,biligame.com
 DOMAIN-SUFFIX,blackhole.m.jd.com
 DOMAIN-SUFFIX,bossjs.rosfky.cn
-DOMAIN-SUFFIX,branch.io
 DOMAIN-SUFFIX,braze.eu
 DOMAIN-SUFFIX,bridgeoos.com
 DOMAIN-SUFFIX,browser-intake-datadoghq.com
@@ -954,7 +951,6 @@ DOMAIN-SUFFIX,config.cmpassport.com
 DOMAIN-SUFFIX,data.bilibili.com
 DOMAIN-SUFFIX,dataflow.biliapi.com
 DOMAIN-SUFFIX,deepermobile.com
-DOMAIN-SUFFIX,deepinstall.com
 DOMAIN-SUFFIX,detailroi.com
 DOMAIN-SUFFIX,dftoutiao.com
 DOMAIN-SUFFIX,dg.k.jd.com
@@ -980,7 +976,6 @@ DOMAIN-SUFFIX,haosou.com
 DOMAIN-SUFFIX,heima911.com
 DOMAIN-SUFFIX,hiaiabc.com
 DOMAIN-SUFFIX,hicloud.com
-DOMAIN-SUFFIX,hkyzmssdk.kunlunjyk.com
 DOMAIN-SUFFIX,hmrz.wo.cn
 DOMAIN-SUFFIX,httpdns.browser.miui.com
 DOMAIN-SUFFIX,huawei.com
@@ -1025,8 +1020,6 @@ DOMAIN-SUFFIX,onekey1.cmpassport.com
 DOMAIN-SUFFIX,onekey2.cmpassport.com
 DOMAIN-SUFFIX,onethingpcs.com
 DOMAIN-SUFFIX,opencloud.wostore.cn
-DOMAIN-SUFFIX,openinstall.com
-DOMAIN-SUFFIX,openinstall.io
 DOMAIN-SUFFIX,ossproxy.alibaba-inc.com
 DOMAIN-SUFFIX,p.tencentmusic.com
 DOMAIN-SUFFIX,p2p.bilibili.com
@@ -1106,7 +1099,6 @@ DOMAIN-SUFFIX,ws-p2p.com
 DOMAIN-SUFFIX,www.cmpassport.com
 DOMAIN-SUFFIX,www.google-analytics.com
 DOMAIN-SUFFIX,www.skyjos.com
-DOMAIN-SUFFIX,www.soboten.com
 DOMAIN-SUFFIX,xcamera-filter.oss-cn-beijing.aliyuncs.com
 DOMAIN-SUFFIX,xcultur.com
 DOMAIN-SUFFIX,xdmi4s.com
