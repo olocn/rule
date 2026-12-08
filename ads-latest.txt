@@ -908,8 +908,6 @@ DOMAIN-SUFFIX,afs.ampaeservices.com
 DOMAIN-SUFFIX,ahdohpiechei.com
 DOMAIN-SUFFIX,ali.wosms.cn
 DOMAIN-SUFFIX,amazon-adsystem.com
-DOMAIN-SUFFIX,amdc-thirdparty.alipay.com
-DOMAIN-SUFFIX,amdc.m.taobao.com
 DOMAIN-SUFFIX,amplitude.com
 DOMAIN-SUFFIX,analytics-api-01.smzdm.com
 DOMAIN-SUFFIX,analytics-api.smzdm.com
