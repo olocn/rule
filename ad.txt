@@ -42,9 +42,7 @@ tracker.samplicio.us
 afs.ampaeservices.com
 events.data.microsoft.com
 scorecardresearch.com
-bangdao-tech.com
 tfogc.com
-branch.io
 amplitude.com
 app-ads-services.com
 suishouzj.com
@@ -56,28 +54,20 @@ mobsurl.com
 yksdks.com
 hiaiabc.com
 banguomq.com
-api.share.mob.com
-deepinstall.com
 channingkiki.top
 apihw.yazhijian.com
 yeezyhair.com
 dutils.com
-openinstall.com
 bugly.qq.com
 sensorsdata.cn
 xhey.top
 bridgeoos.com
-openinstall.io
 shangkmo.com
 bvmlt.top
 track.sitetag.us
-
 starplucker.cyapi.cn
-
 bytepluses.com
 braze.eu
-
-hkyzmssdk.kunlunjyk.com
 px.effirst.com
 safebrowsing.apple
 
@@ -247,7 +237,6 @@ analytics-api.smzdm.com
 adx-api.zdmimg.com
 
 aaid.uyunad.com
-www.soboten.com
 detailroi.com
 
 adukwai.com
