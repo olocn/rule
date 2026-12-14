@@ -1,4 +1,4 @@
-name: Convert Rules to Surge and QX
+name: Convert Rules
 on:
   push:
     branches:
