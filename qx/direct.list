@@ -6826,8 +6826,15 @@ HOST-SUFFIX,zzclass.com,direct
 HOST-SUFFIX,zzdtec.com,direct
 HOST-SUFFIX,zzzcaculator.top,direct
 HOST-SUFFIX,zzzmap.com,direct
-HOST-WILDCARD,qhimgs?.com,direct
-HOST-WILDCARD,windows-*.net,direct
+HOST-SUFFIX,qhimg.com,direct
+HOST-SUFFIX,qhimgs.com,direct
+HOST-SUFFIX,qhimgs0.com,direct
+HOST-SUFFIX,qhimgs1.com,direct
+HOST-SUFFIX,qhimgs2.com,direct
+HOST-SUFFIX,qhimgs3.com,direct
+HOST-SUFFIX,qhimgs4.com,direct
+HOST-SUFFIX,qhimgs5.com,direct
+HOST-SUFFIX,qhimgs6.com,direct
 HOST-KEYWORD,-cn,direct
 HOST-KEYWORD,.tmall.com,direct
 HOST-KEYWORD,alicdn,direct
