@@ -33085,6 +33085,7 @@ HOST-SUFFIX,flaredup.com,DIRECT
 HOST-SUFFIX,flash8.net,DIRECT
 HOST-SUFFIX,flash8f.com,DIRECT
 HOST-SUFFIX,flashcat.cloud,DIRECT
+HOST-SUFFIX,flashduty.com,DIRECT
 HOST-SUFFIX,flashgame163.com,DIRECT
 HOST-SUFFIX,flashgene.com,DIRECT
 HOST-SUFFIX,flashkrypton.com,DIRECT
