@@ -613,3 +613,4 @@ DOMAIN-SUFFIX,m-team.cc
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,yandex.com
