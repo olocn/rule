@@ -60,6 +60,11 @@ mikanani.me
 infuse-sync.s3-accelerate.amazonaws.com
 trakt.tv
 
+v2ex.co
+adtrafficquality.google
+linux.do
+facebook.net
+
 # spotify
 spotifycdn.com
 spotify.com
