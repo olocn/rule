@@ -614,3 +614,7 @@ DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,yandex.com
+DOMAIN-SUFFIX,v2ex.co
+DOMAIN-SUFFIX,adtrafficquality.google
+DOMAIN-SUFFIX,linux.do
+DOMAIN-SUFFIX,facebook.net

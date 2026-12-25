@@ -614,3 +614,7 @@ HOST-SUFFIX,meta.ai,proxy
 HOST-SUFFIX,metaaivm.com,proxy
 HOST-SUFFIX,meta.com,proxy
 HOST-SUFFIX,yandex.com,proxy
+HOST-SUFFIX,v2ex.co,proxy
+HOST-SUFFIX,adtrafficquality.google,proxy
+HOST-SUFFIX,linux.do,proxy
+HOST-SUFFIX,facebook.net,proxy
