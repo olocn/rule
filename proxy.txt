@@ -17,6 +17,9 @@ aidoku.app
 jjmhw9.top
 jmapiproxy1.cc
 
+prts.cc
+missav.ai
+pixiv.net
 sehuatang.net
 adapty.io
 adaptytech.com
