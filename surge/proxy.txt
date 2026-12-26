@@ -618,3 +618,6 @@ DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,adtrafficquality.google
 DOMAIN-SUFFIX,linux.do
 DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,prts.cc
+DOMAIN-SUFFIX,missav.ai
+DOMAIN-SUFFIX,pixiv.net
