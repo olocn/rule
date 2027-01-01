@@ -119,7 +119,6 @@ HOST-SUFFIX,picnew.org,proxy
 HOST-SUFFIX,u79pk.com,proxy
 HOST-SUFFIX,mozilla.cloudflare-dns.com,proxy
 HOST-SUFFIX,deepl.com,proxy
-HOST-SUFFIX,x.com,proxy
 HOST-SUFFIX,jmcomic.me,proxy
 HOST-SUFFIX,accuweather.com,proxy
 HOST-SUFFIX,chouti.com,proxy
@@ -140,12 +139,10 @@ HOST-SUFFIX,img.3mo.net,proxy
 HOST-SUFFIX,wsrv.nl,proxy
 HOST-SUFFIX,picture.jjhxmc.com,proxy
 HOST-SUFFIX,api.nexconvert.com,proxy
-HOST-SUFFIX,azureedge.net,proxy
 HOST-SUFFIX,siftrss.com,proxy
 HOST-SUFFIX,i1.wp.com,proxy
 HOST-SUFFIX,imgbox.com,proxy
 HOST-SUFFIX,netcdn.space,proxy
-HOST-SUFFIX,onenote.com,proxy
 HOST-SUFFIX,msedge.net,proxy
 HOST-SUFFIX,github.io,proxy
 HOST-SUFFIX,brawlstarsgame.com,proxy
@@ -215,7 +212,6 @@ HOST-SUFFIX,bittrex.com,proxy
 HOST-SUFFIX,blogblog.com,proxy
 HOST-SUFFIX,blogger.com,proxy
 HOST-SUFFIX,bloglovin.com,proxy
-HOST-SUFFIX,blogspot.com,proxy
 HOST-SUFFIX,bloomberg.cn,proxy
 HOST-SUFFIX,bloomberg.com,proxy
 HOST-SUFFIX,bloomberg.de,proxy
@@ -306,7 +302,6 @@ HOST-SUFFIX,genius.com,proxy
 HOST-SUFFIX,getoutline.org,proxy
 HOST-SUFFIX,getsync.com,proxy
 HOST-SUFFIX,gfw.report,proxy
-HOST-SUFFIX,ggpht.com,proxy
 HOST-SUFFIX,git.io,proxy
 HOST-SUFFIX,gitbook.com,proxy
 HOST-SUFFIX,githack.com,proxy
@@ -321,7 +316,6 @@ HOST-SUFFIX,golang.org,proxy
 HOST-SUFFIX,graph.org,proxy
 HOST-SUFFIX,graphql.org,proxy
 HOST-SUFFIX,gravatar.com,proxy
-HOST-SUFFIX,gstatic.com,proxy
 HOST-SUFFIX,hackmd.io,proxy
 HOST-SUFFIX,heroku.com,proxy
 HOST-SUFFIX,hket.com,proxy
@@ -337,8 +331,6 @@ HOST-SUFFIX,imgur.com,proxy
 HOST-SUFFIX,independent.co.uk,proxy
 HOST-SUFFIX,inoreader.com,proxy
 HOST-SUFFIX,instagram.com,proxy
-HOST-SUFFIX,intercom.io,proxy
-HOST-SUFFIX,intercomcdn.com,proxy
 HOST-SUFFIX,is.gd,proxy
 HOST-SUFFIX,issuu.com,proxy
 HOST-SUFFIX,istockphoto.com,proxy
@@ -363,7 +355,6 @@ HOST-SUFFIX,licdn.com,proxy
 HOST-SUFFIX,linkedin.com,proxy
 HOST-SUFFIX,liquid.com,proxy
 HOST-SUFFIX,listennotes.com,proxy
-HOST-SUFFIX,live.com,proxy
 HOST-SUFFIX,livestream.com,proxy
 HOST-SUFFIX,loggly.com,proxy
 HOST-SUFFIX,loli.net,proxy
@@ -384,7 +375,6 @@ HOST-SUFFIX,messenger.com,proxy
 HOST-SUFFIX,micmicidol.com,proxy
 HOST-SUFFIX,mixlr.com,proxy
 HOST-SUFFIX,moon.fm,proxy
-HOST-SUFFIX,msn.com,proxy
 HOST-SUFFIX,mubi.com,proxy
 HOST-SUFFIX,mypikpak.com,proxy
 HOST-SUFFIX,myspace.com,proxy
@@ -481,7 +471,6 @@ HOST-SUFFIX,steamcommunity.com,proxy
 HOST-SUFFIX,steemit.com,proxy
 HOST-SUFFIX,straitstimes.com,proxy
 HOST-SUFFIX,streamable.com,proxy
-HOST-SUFFIX,streaming.mediaservices.windows.net,proxy
 HOST-SUFFIX,substack.com,proxy
 HOST-SUFFIX,sushi.com,proxy
 HOST-SUFFIX,svc.ms,proxy
@@ -597,7 +586,6 @@ HOST-SUFFIX,cloudfront.net,proxy
 HOST-SUFFIX,lab.skk.moe,proxy
 HOST-SUFFIX,ocsp.int-x3.letsencrypt.org,proxy
 HOST-SUFFIX,amp-api.podcasts.apple.com,proxy
-HOST-SUFFIX,search.yahoo.co.jp,proxy
 HOST-SUFFIX,wego.here.com,proxy
 HOST-SUFFIX,supercell.com,proxy
 HOST-SUFFIX,pianyuan.org,proxy
@@ -608,7 +596,6 @@ HOST-SUFFIX,yandex.net,proxy
 HOST-SUFFIX,gfx.ms,proxy
 HOST-SUFFIX,msauth.net,proxy
 HOST-SUFFIX,bing.net,proxy
-HOST-SUFFIX,microsoft.com,proxy
 HOST-SUFFIX,sov2ex.com,proxy
 HOST-SUFFIX,v2ex.com,proxy
 HOST-SUFFIX,api.m-team.io,proxy
