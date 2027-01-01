@@ -1,0 +1,194 @@
+name: Simplify Quantumult X Rules
+
+on:
+  # 每天 UTC 00:00（北京时间 08:00）自动同步并精简
+  schedule:
+    - cron: '0 0 * * *'
+  # 支持在 GitHub 网页端手动点击 Run workflow 立即执行
+  workflow_dispatch:
+  # 如果你是在自己的仓库直接修改这两个文件，可取消下方注释启用 push 自动精简
+  # push:
+  #   branches: [ master, main ]
+  #   paths:
+  #     - 'qx/proxy.list'
+  #     - 'qx/register.snippet'
+
+permissions:
+  contents: write
+
+env:
+  # remote: 从 olocn/rule 仓库拉取最新规则并生成精简结果到本仓库 qx/ 目录
+  # local:  直接读取并精简本仓库已有的 qx/proxy.list 和 qx/register.snippet
+  SOURCE_MODE: remote
+  # true:  移除相同后缀 + 被父后缀包含的子域名/子后缀（推荐）
+  # false: 仅移除完全一模一样的后缀和域名
+  REMOVE_SUBDOMAINS: 'true'
+
+jobs:
+  simplify:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Simplify rules
+        run: |
+          python3 - << 'EOF'
+          import os
+          import urllib.request
+
+          URL_PROXY = "https://raw.githubusercontent.com/olocn/rule/master/qx/proxy.list"
+          URL_REGISTER = "https://raw.githubusercontent.com/olocn/rule/master/qx/register.snippet"
+
+          LOCAL_PROXY = "qx/proxy.list"
+          LOCAL_REGISTER = "qx/register.snippet"
+
+          SOURCE_MODE = os.getenv("SOURCE_MODE", "remote").lower()
+          REMOVE_SUBDOMAINS = os.getenv("REMOVE_SUBDOMAINS", "true").lower() == "true"
+
+          SUFFIX_TYPES = {"HOST-SUFFIX", "DOMAIN-SUFFIX"}
+          HOST_TYPES = {"HOST", "DOMAIN"}
+          IGNORED_SECTIONS = {"[rewrite_local]", "[rewrite_remote]", "[mitm]", "[task_local]", "[server_local]", "[server_remote]"}
+
+
+          def fetch_lines(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "GitHub-Actions-Rule-Simplifier"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return resp.read().decode("utf-8").splitlines()
+
+
+          def read_local_lines(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  return f.read().splitlines()
+
+
+          def is_covered_by_suffixes(domain, suffix_set, check_parents=True):
+              if domain in suffix_set:
+                  return True
+              if not check_parents:
+                  return False
+              parts = domain.split(".")
+              return any(".".join(parts[i:]) in suffix_set for i in range(1, len(parts)))
+
+
+          def parse_rules(lines):
+              """解析规则，忽略注释及非分流区段（如 rewrite/mitm）"""
+              section = None
+              parsed_items = []
+              for line in lines:
+                  stripped = line.strip()
+                  if stripped.startswith("[") and stripped.endswith("]"):
+                      section = stripped.lower()
+                      parsed_items.append((line, None))
+                      continue
+
+                  if section in IGNORED_SECTIONS or not stripped or stripped.startswith(("#", ";", "//")):
+                      parsed_items.append((line, None))
+                      continue
+
+                  parts = [p.strip() for p in stripped.split(",")]
+                  if len(parts) < 2:
+                      parsed_items.append((line, None))
+                      continue
+
+                  rtype = parts[0].upper()
+                  value = parts[1].split("#")[0].split(";")[0].strip().lower()
+                  parsed_items.append((line, (rtype, value)))
+              return parsed_items
+
+
+          def main():
+              if SOURCE_MODE == "local":
+                  reg_lines = read_local_lines(LOCAL_REGISTER)
+                  proxy_lines = read_local_lines(LOCAL_PROXY)
+              else:
+                  reg_lines = fetch_lines(URL_REGISTER)
+                  proxy_lines = fetch_lines(URL_PROXY)
+
+              reg_parsed = parse_rules(reg_lines)
+              proxy_parsed = parse_rules(proxy_lines)
+
+              # 1. 提取 register.snippet 中的后缀和精确域名（register.snippet 本身原样保留）
+              reg_suffixes = set()
+              reg_hosts = set()
+              for _, parsed in reg_parsed:
+                  if not parsed:
+                      continue
+                  rtype, value = parsed
+                  if rtype in SUFFIX_TYPES:
+                      reg_suffixes.add(value)
+                  elif rtype in HOST_TYPES:
+                      reg_hosts.add(value)
+
+              # 2. 提取 proxy.list 内部的后缀，用于自身去重
+              proxy_suffixes = {
+                  parsed[1]
+                  for _, parsed in proxy_parsed
+                  if parsed and parsed[0] in SUFFIX_TYPES
+              }
+
+              # 3. 过滤精简 proxy.list
+              seen_rules = set()
+              simplified_proxy = []
+
+              for line, parsed in proxy_parsed:
+                  if not parsed:
+                      simplified_proxy.append(line)
+                      continue
+
+                  rtype, value = parsed
+
+                  if rtype in SUFFIX_TYPES:
+                      if is_covered_by_suffixes(value, reg_suffixes, REMOVE_SUBDOMAINS):
+                          continue
+                      if REMOVE_SUBDOMAINS:
+                          parts = value.split(".")
+                          if any(".".join(parts[i:]) in proxy_suffixes for i in range(1, len(parts))):
+                              continue
+                  elif rtype in HOST_TYPES:
+                      if value in reg_hosts or is_covered_by_suffixes(value, reg_suffixes, REMOVE_SUBDOMAINS):
+                          continue
+                      if is_covered_by_suffixes(value, proxy_suffixes, REMOVE_SUBDOMAINS):
+                          continue
+
+                  key = (rtype, value)
+                  if key in seen_rules:
+                      continue
+                  seen_rules.add(key)
+                  simplified_proxy.append(line)
+
+              os.makedirs("qx", exist_ok=True)
+              with open(LOCAL_REGISTER, "w", encoding="utf-8") as f:
+                  f.write("\n".join(reg_lines) + "\n")
+
+              with open(LOCAL_PROXY, "w", encoding="utf-8") as f:
+                  f.write("\n".join(simplified_proxy) + "\n")
+
+              print(
+                  f"Done! register.snippet: {len(reg_lines)} lines (kept); "
+                  f"proxy.list: {len(proxy_lines)} -> {len(simplified_proxy)} lines."
+              )
+
+
+          if __name__ == "__main__":
+              main()
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qx/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: simplify qx rules [skip ci]"
+            git push
+          fi
