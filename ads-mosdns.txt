@@ -461,8 +461,7 @@ full:ulogjs.gifshow.com
 full:tracker.gitee.com
 full:adservice.google.com
 full:ogads-pa.clients6.google.com
-full:google-analytics.com
-domain:www.google-analytics.com
+domain:google-analytics.com
 full:googleadservices.com
 full:pagead2.googleadservices.com
 full:googleadservices-cn.com

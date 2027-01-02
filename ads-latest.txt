@@ -462,8 +462,7 @@ DOMAIN,ulogjs.gifshow.com
 DOMAIN,tracker.gitee.com
 DOMAIN,adservice.google.com
 DOMAIN,ogads-pa.clients6.google.com
-DOMAIN,google-analytics.com
-DOMAIN-SUFFIX,www.google-analytics.com
+DOMAIN-SUFFIX,google-analytics.com
 DOMAIN,googleadservices.com
 DOMAIN,pagead2.googleadservices.com
 DOMAIN,googleadservices-cn.com
