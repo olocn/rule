@@ -36,7 +36,7 @@ posthog.com
 Global-iuni.checktrustworthiness.com
 
 dataflow.biliapi.com
-www.google-analytics.com
+google-analytics.com
 stats.v2core.com
 tracker.samplicio.us
 afs.ampaeservices.com
