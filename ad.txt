@@ -18,8 +18,8 @@ tdid.m.qq.com
 sofire.baidu.com
 dg.k.jd.com
 s1.dcloud.net.cn
-jpush.cn
-jiguang.cn
+#jpush.cn
+#jiguang.cn
 cls.tencentcs.com
 log.aliyuncs.com
 kf0309.3g.qq.com
